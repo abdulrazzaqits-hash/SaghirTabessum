@@ -18,7 +18,6 @@ export default function App() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [customBookCovers, setCustomBookCovers] = useState<Record<string, string>>({});
 
-  // Track created Object URLs so they are revoked cleanly without memory leaks
   const objectUrlsRef = useRef<string[]>([]);
 
   useEffect(() => {
@@ -68,7 +67,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF8F3] text-[#171614] flex flex-col">
+    <div className="min-h-screen bg-[#FAF6EE] text-[#161412] flex flex-col">
       <Navbar scriptMode={scriptMode} />
 
       <main className="flex-1">
@@ -111,17 +110,17 @@ export default function App() {
       {/* Fullscreen Portrait Lightbox Modal */}
       {lightboxOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#12110F]/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Saghir Tabessum GNN News Studios portrait fullscreen view"
+          aria-label="Saghir Tabessum official studio portrait fullscreen view"
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="relative max-w-3xl w-full bg-[#1C1A17] border border-[#34302B] overflow-hidden shadow-2xl"
+            className="relative max-w-3xl w-full bg-[#14120F] border border-[#D4AF6A]/40 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#34302B] text-xs text-[#DFD7CA]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/12 text-xs text-[#DFD7CA]">
               <span>
                 Saghir Tabessum ({POET_PROFILE.urduName}) · {POET_PROFILE.portrait.capturedAt}
               </span>
@@ -129,7 +128,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLightboxOpen(false)}
                 aria-label="Close portrait lightbox"
-                className="inline-flex items-center justify-center w-8 h-8 text-[#FBF8F3] hover:text-[#C99B49] border border-[#3E3933] transition-colors"
+                className="inline-flex items-center justify-center w-8 h-8 text-[#FAF6EE] hover:text-[#D4AF6A] border border-white/20 hover:border-[#D4AF6A] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -139,27 +138,25 @@ export default function App() {
               {!portraitError ? (
                 <img
                   src={portraitSrc}
-                  alt="Saghir Tabessum full portrait from GNN News Studios"
+                  alt="Saghir Tabessum official studio portrait from GNN News Studios"
                   referrerPolicy="no-referrer"
                   className="max-h-[72vh] w-auto object-contain"
                 />
               ) : (
-                <div className="p-12 text-center text-[#FBF8F3]">
+                <div className="p-12 text-center text-[#FAF6EE]">
                   <p className="font-serif text-2xl">Saghir Tabessum</p>
-                  <p className="text-xs text-[#C99B49] mt-2">
-                    Use Upload / Swap Portrait Image in the Studio Archive section to attach a file.
+                  <p className="text-xs text-[#D4AF6A] mt-2">
+                    Attach a local portrait in the Press Gallery section.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="px-5 py-4 border-t border-[#34302B] text-xs text-[#B9B0A2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-mono break-all text-[#E8E1D5]">
-                {POET_PROFILE.portrait.wikimediaFilename}
+            <div className="px-6 py-4 border-t border-white/12 text-xs text-[#AFA698] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="font-serif italic text-sm text-[#DFD7CA]">
+                Official Editorial Portrait — {POET_PROFILE.portrait.capturedAt}
               </span>
-              <span className="shrink-0">
-                {POET_PROFILE.portrait.dateCaptured} · {POET_PROFILE.portrait.resolution}
-              </span>
+              <span className="shrink-0">{POET_PROFILE.portrait.dateCaptured}</span>
             </div>
           </div>
         </div>

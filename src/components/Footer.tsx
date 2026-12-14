@@ -5,103 +5,80 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#171614] text-[#DFD7CA] border-t border-[#2D2A25]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#2D2A25]">
+    <footer className="bg-[#0D0C0A] text-[#CFC7BA] border-t border-[#D4AF6A]/25">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5">
-            <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#FBF8F3]">
+            <p className="font-serif text-3xl font-semibold text-[#FAF6EE]">
               {POET_PROFILE.primaryName}
             </p>
-            <p dir="rtl" className="font-nastaleeq text-2xl text-[#C99B49] mt-1 text-right md:text-right w-fit">
+            <p dir="rtl" className="font-nastaleeq text-2xl text-[#D4AF6A] mt-1 w-fit">
               {POET_PROFILE.urduName}
             </p>
-            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#A69E91] max-w-sm">
-              Official literary portfolio and bibliographic archive of Pakistani Punjabi poet, author, and educator Saghir Tabessum — Bahawalnagar, Punjab, Pakistan.
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#9E9587] max-w-sm">
+              Official literary portfolio of Punjabi poet, author, and educator Saghir Tabessum — Bahawalnagar, Punjab, Pakistan.
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5 text-xs sm:text-sm">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#C99B49] mb-3">
-              Portfolio Sections
+          <div className="md:col-span-3 space-y-3 text-xs sm:text-sm">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF6A] mb-3">
+              Navigation
             </p>
-            <a href="#biography" className="block hover:text-[#FBF8F3] transition-colors">
+            <a href="#biography" className="block hover:text-[#FAF6EE] transition-colors">
               Biography &amp; Career
             </a>
-            <a href="#portrait-archive" className="block hover:text-[#FBF8F3] transition-colors">
-              Portrait &amp; Studio Archive
+            <a href="#books" className="block hover:text-[#FAF6EE] transition-colors">
+              11 Published Books
             </a>
-            <a href="#books" className="block hover:text-[#FBF8F3] transition-colors">
-              11-Book Bibliography
+            <a href="#poetry" className="block hover:text-[#FAF6EE] transition-colors">
+              The Diwan (Punjabi Poetry)
             </a>
-            <a href="#poetry" className="block hover:text-[#FBF8F3] transition-colors">
-              Punjabi Poetry (Nastaleeq)
+            <a href="#awards" className="block hover:text-[#FAF6EE] transition-colors">
+              National Awards
             </a>
-            <a href="#invitations" className="block hover:text-[#FBF8F3] transition-colors">
+            <a href="#invitations" className="block hover:text-[#FAF6EE] transition-colors">
               Invite for Mushaira
             </a>
           </div>
 
-          <div className="md:col-span-4 space-y-2.5 text-xs sm:text-sm">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#C99B49] mb-3">
-              Public Authority Records
+          <div className="md:col-span-4 space-y-3 text-xs sm:text-sm">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF6A] mb-3">
+              Secretariat &amp; Digital Library
             </p>
             <a
-              href={POET_PROFILE.identifiers.urduWikiMainUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#FBF8F3] transition-colors"
+              href={`mailto:${POET_PROFILE.contact.email}`}
+              className="block font-mono text-xs hover:text-[#D4AF6A] transition-colors"
             >
-              <span>Urdu Wikipedia Main Article (11 Linked Books)</span>
-              <ExternalLink className="w-3 h-3" />
+              {POET_PROFILE.contact.email}
             </a>
             <a
-              href={POET_PROFILE.identifiers.wikidataUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#FBF8F3] transition-colors font-mono text-xs"
+              href={`tel:${POET_PROFILE.contact.phoneRaw}`}
+              className="block font-mono text-xs tabular-nums hover:text-[#D4AF6A] transition-colors"
             >
-              <span>Wikidata {POET_PROFILE.identifiers.wikidataId}</span>
-              <ExternalLink className="w-3 h-3" />
+              {POET_PROFILE.contact.phoneDisplay}
             </a>
+            <p className="text-xs text-[#9E9587]">{POET_PROFILE.contact.addressEn}</p>
             <a
-              href={POET_PROFILE.identifiers.viafUrl}
+              href={POET_PROFILE.globalPresence.apnaorgUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#FBF8F3] transition-colors font-mono text-xs"
+              className="pt-1 inline-flex items-center gap-1.5 text-xs text-[#D4AF6A] hover:text-[#FAF6EE] transition-colors"
             >
-              <span>VIAF {POET_PROFILE.identifiers.viafId}</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-            <a
-              href={POET_PROFILE.identifiers.locUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#FBF8F3] transition-colors font-mono text-xs"
-            >
-              <span>Library of Congress {POET_PROFILE.identifiers.locId}</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-            <a
-              href={POET_PROFILE.identifiers.apnaorgUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#FBF8F3] transition-colors"
-            >
-              <span>APNAORG.COM Digital Book Archive</span>
+              <span>Read Select Books on APNAORG.COM</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8E867B]">
+        <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8E8679]">
           <p>
-            © {year} {POET_PROFILE.primaryName} ({POET_PROFILE.urduName}) · {POET_PROFILE.contact.addressEn}
+            © {year} {POET_PROFILE.primaryName} ({POET_PROFILE.urduName}) · All Rights Reserved
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 text-[#C99B49] hover:text-[#FBF8F3] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-[#D4AF6A] hover:text-[#FAF6EE] transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Back to top</span>
+            <span>Return to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </a>
         </div>

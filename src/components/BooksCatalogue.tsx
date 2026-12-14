@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ExternalLink, RotateCcw, Search, Upload, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ExternalLink, RotateCcw, Search, Upload, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { BOOKS_CATALOGUE, type BookCategory, type BookEntry } from '../data/books';
 import type { ScriptMode } from '../data/poetProfile';
 
@@ -12,6 +13,99 @@ interface BooksCatalogueProps {
 
 type FilterOption = 'All' | BookCategory | 'APNAORG';
 
+function HardcoverArtwork({
+  book,
+  customCover,
+  size = 'card',
+}: {
+  book: BookEntry;
+  customCover?: string;
+  size?: 'card' | 'spotlight' | 'modal';
+}) {
+  const heightClass =
+    size === 'modal'
+      ? 'aspect-[3/4] w-full'
+      : size === 'spotlight'
+        ? 'w-44 sm:w-48 h-64 sm:h-72 shrink-0'
+        : 'w-44 h-60 mx-auto';
+
+  return (
+    <div className={`book-hardcover ${heightClass} overflow-hidden select-none`}>
+      {customCover ? (
+        <img
+          src={customCover}
+          alt={`Cover of ${book.titleEn} by Saghir Tabessum`}
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div
+          className="w-full h-full p-4 sm:p-5 flex flex-col justify-between relative"
+          style={{
+            backgroundColor: book.coverPalette.bg,
+            color: book.coverPalette.text,
+          }}
+        >
+          {/* Realistic Bound Spine Groove */}
+          <div
+            className="absolute inset-y-0 left-0 w-4"
+            style={{
+              background: `linear-gradient(90deg, ${book.coverPalette.spine} 0%, rgba(0,0,0,0.45) 70%, rgba(255,255,255,0.08) 100%)`,
+            }}
+            aria-hidden="true"
+          />
+          {/* Double Gilded Foil Border */}
+          <div
+            className="absolute inset-2.5 left-5 border pointer-events-none opacity-55"
+            style={{ borderColor: book.coverPalette.accent }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-3.5 left-6 border pointer-events-none opacity-25"
+            style={{ borderColor: book.coverPalette.accent }}
+            aria-hidden="true"
+          />
+
+          {/* Top Foil Header */}
+          <div className="relative pl-3 flex items-center justify-between text-[10px] font-mono tracking-widest opacity-85 tabular-nums">
+            <span>NO. {book.volumeNumber}</span>
+            <span style={{ color: book.coverPalette.accent }}>{book.year}</span>
+          </div>
+
+          {/* Center Calligraphic Title */}
+          <div className="relative pl-3 text-center my-auto px-1">
+            <p
+              dir="rtl"
+              className={`font-nastaleeq-tight leading-relaxed ${
+                size === 'modal' ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-[1.35rem]'
+              }`}
+              style={{ color: book.coverPalette.text }}
+            >
+              {book.titleUr}
+            </p>
+            <div
+              className="w-8 h-px mx-auto my-2 opacity-60"
+              style={{ backgroundColor: book.coverPalette.accent }}
+              aria-hidden="true"
+            />
+            <p
+              className="font-serif italic text-xs sm:text-[13px] line-clamp-2 opacity-90"
+              style={{ color: book.coverPalette.accent }}
+            >
+              {book.titleEn}
+            </p>
+          </div>
+
+          {/* Bottom Imprint */}
+          <div className="relative pl-3 text-center text-[9px] tracking-[0.18em] uppercase opacity-75">
+            Saghir Tabessum
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function BooksCatalogue({
   scriptMode,
   customCovers,
@@ -23,13 +117,18 @@ export function BooksCatalogue({
   const [selectedBook, setSelectedBook] = useState<BookEntry | null>(null);
   const coverFileInputRef = useRef<HTMLInputElement>(null);
 
+  const flagshipBooks = useMemo(
+    () => [BOOKS_CATALOGUE[0], BOOKS_CATALOGUE[1]],
+    []
+  );
+
   const filterTabs: { id: FilterOption; label: string }[] = [
-    { id: 'All', label: 'All 11 Works' },
-    { id: 'Pakistan Edition', label: 'Pakistan Editions' },
+    { id: 'All', label: 'All 11 Volumes' },
     { id: 'India Edition', label: 'India Editions' },
+    { id: 'Pakistan Edition', label: 'Pakistan Editions' },
     { id: 'Cross-Border', label: 'Cross-Border' },
     { id: 'Research & Criticism', label: 'Research & Criticism' },
-    { id: 'APNAORG', label: 'APNAORG Archive' },
+    { id: 'APNAORG', label: 'Digital Archive' },
   ];
 
   const filteredBooks = useMemo(() => {
@@ -51,6 +150,7 @@ export function BooksCatalogue({
         (book.titleGurmukhi && book.titleGurmukhi.includes(q)) ||
         (book.isbn && book.isbn.toLowerCase().includes(q)) ||
         book.year.toLowerCase().includes(q) ||
+        book.publicationOrigin.toLowerCase().includes(q) ||
         book.synopsisEn.toLowerCase().includes(q)
       );
     });
@@ -74,35 +174,103 @@ export function BooksCatalogue({
   };
 
   return (
-    <section id="books" className="py-16 lg:py-24 bg-[#F3EDE2]/55 border-b border-[#E2D9C9]">
+    <section
+      id="books"
+      className="py-20 lg:py-28 bg-[#100F0D] text-[#FAF6EE] obsidian-stage-glow border-b border-[#D4AF6A]/20"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#DFD5C5]">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-9 border-b border-white/12"
+        >
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#9A6B26] mb-2">
-              02. Complete Bibliography · 11 Published Volumes
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#D4AF6A] mb-3">
+              02 · Complete Bibliography · Eleven Published Volumes
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#171614]">
-              Books &amp; Literary Works Catalogue
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-[#FAF6EE]">
+              The Collected Works
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#4B4740] leading-relaxed">
-              Eleven creative and critical editions spanning Shahmukhi and Gurmukhi scripts, linked with Saghir Tabessum’s Urdu Wikipedia book articles and the APNAORG.COM archive. Select any volume to read its full introduction or attach a photographed book cover.
+            <p className="mt-3.5 text-sm sm:text-base text-[#BFB6A7] leading-relaxed">
+              Eleven books of Punjabi poetry, cross-border anthologies, and regional literary history published across India and Pakistan—including the new 2026 India edition <em>Sakht Saza Ton Baad</em> and the national award–winning <em>Urdu Bolan Waliye Kuriye</em>.
             </p>
           </div>
 
           {scriptMode === 'ur' && (
-            <p dir="rtl" className="font-nastaleeq text-2xl sm:text-3xl text-[#9A6B26] shrink-0">
+            <p dir="rtl" className="font-nastaleeq text-2xl sm:text-3xl text-[#D4AF6A] shrink-0">
               صغیر تبسم کی گیارہ مطبوعہ تصانیف
             </p>
           )}
+        </motion.div>
+
+        {/* Flagship Dual Spotlight: 2026 New India Release & 2024 National Award Winner */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-7">
+          {flagshipBooks.map((book) => (
+            <div
+              key={book.id}
+              onClick={() => setSelectedBook(book)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedBook(book);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label={`Inspect featured book ${book.titleEn}`}
+              className="group cursor-pointer bg-[#171512] border border-[#D4AF6A]/30 hover:border-[#D4AF6A] transition-colors duration-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-7 focus-visible:outline-2 focus-visible:outline-[#D4AF6A]"
+            >
+              <div className="pr-3">
+                <HardcoverArtwork
+                  book={book}
+                  customCover={customCovers[book.id] || book.coverSrc}
+                  size="spotlight"
+                />
+              </div>
+
+              <div className="flex-1 text-center sm:text-left">
+                <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]">
+                  {book.featuredBadge || book.publicationOrigin}
+                </p>
+
+                <h3 className="mt-2 font-serif text-3xl font-semibold text-[#FAF6EE] group-hover:text-[#D4AF6A] transition-colors">
+                  {book.titleEn}
+                </h3>
+
+                <p
+                  dir="rtl"
+                  className="mt-1 font-nastaleeq-tight text-2xl text-[#DFD7CA] sm:text-right"
+                >
+                  {book.titleUr}
+                </p>
+
+                <p className="mt-3 text-xs text-[#9E9587]">
+                  {book.publicationOrigin}
+                  {book.isbn ? ` · ISBN ${book.isbn}` : ''}
+                </p>
+
+                <p className="mt-3 text-sm leading-relaxed text-[#CFC7BA] line-clamp-3">
+                  {book.synopsisEn}
+                </p>
+
+                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#D4AF6A] group-hover:text-[#FAF6EE] transition-colors">
+                  <span>Open Monograph</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Filter Controls + Search Bar */}
-        <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter bibliography by edition"
-            className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EAE2D3] border border-[#DFD5C5]"
+            className="flex flex-wrap items-center gap-1 p-1 bg-white/[0.04] border border-white/12"
           >
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -113,10 +281,10 @@ export function BooksCatalogue({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#9A6B26] ${
+                  className={`px-3.5 py-2 text-xs font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4AF6A] ${
                     isActive
-                      ? 'bg-[#171614] text-[#FBF8F3]'
-                      : 'text-[#4B4740] hover:text-[#171614]'
+                      ? 'bg-[#D4AF6A] text-[#0D0C0A]'
+                      : 'text-[#CFC7BA] hover:text-[#FAF6EE]'
                   }`}
                 >
                   {tab.label}
@@ -126,40 +294,34 @@ export function BooksCatalogue({
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-[#6E685E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#9E9587] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search title, Urdu, ISBN..."
-              aria-label="Search books by title, script, or ISBN"
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#FBF8F3] border border-[#D8CEBC] text-[#171614] placeholder:text-[#8A8276] focus:outline-none focus:border-[#9A6B26] transition-colors"
+              placeholder="Search title, India, 2026, ISBN..."
+              aria-label="Search books by title, region, year, or ISBN"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#171512] border border-white/15 text-[#FAF6EE] placeholder:text-[#847C70] focus:outline-none focus:border-[#D4AF6A] transition-colors"
             />
           </div>
         </div>
 
-        {/* Count Line — Clean Unboxed Metadata */}
-        <div className="mt-5 flex items-center justify-between text-xs text-[#6E685E]">
+        {/* Clean Unboxed Catalogue Count */}
+        <div className="mt-5 flex items-center justify-between text-xs text-[#9E9587]">
           <span className="tabular-nums">
-            Showing {filteredBooks.length} of {BOOKS_CATALOGUE.length} catalogued volumes
+            Showing {filteredBooks.length} of {BOOKS_CATALOGUE.length} published editions
           </span>
-          <a
-            href="https://ur.wikipedia.org/wiki/%D8%B5%D8%BA%DB%8C%D8%B1_%D8%AA%D8%A8%D8%B3%D9%85"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#9A6B26] hover:text-[#171614] transition-colors"
-          >
-            <span>Urdu Wikipedia Master Index</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <span className="hidden sm:inline">
+            Click any hardcover edition to read its full introduction or attach a photographed cover
+          </span>
         </div>
 
-        {/* 11-Book Grid */}
+        {/* 11-Book Collector Grid */}
         {filteredBooks.length === 0 ? (
-          <div className="mt-10 py-14 text-center border border-[#DFD5C5] bg-[#FBF8F3]">
-            <p className="font-serif text-2xl text-[#171614]">No matching volumes found</p>
-            <p className="mt-2 text-sm text-[#6E685E]">
-              Try clearing your search term or viewing all eleven published works.
+          <div className="mt-10 py-14 text-center border border-white/12 bg-[#161411]">
+            <p className="font-serif text-2xl text-[#FAF6EE]">No matching volumes found</p>
+            <p className="mt-2 text-sm text-[#9E9587]">
+              Clear your search filter to view all eleven published books.
             </p>
             <button
               type="button"
@@ -167,248 +329,145 @@ export function BooksCatalogue({
                 setActiveFilter('All');
                 setSearchQuery('');
               }}
-              className="mt-5 px-5 py-2.5 text-xs font-medium bg-[#171614] text-[#FBF8F3] hover:bg-[#9A6B26] transition-colors"
+              className="mt-5 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#D4AF6A] text-[#0D0C0A] hover:bg-[#E7C98A] transition-colors"
             >
               Show All 11 Books
             </button>
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredBooks.map((book) => {
-              const coverImage = customCovers[book.id] || book.coverSrc;
-              return (
-                <article
-                  key={book.id}
-                  onClick={() => setSelectedBook(book)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedBook(book);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`Open monograph details for ${book.titleEn}`}
-                  className="group cursor-pointer bg-[#FBF8F3] border border-[#DFD5C5] hover:border-[#9A6B26] transition-colors duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-[#9A6B26]"
-                >
-                  {/* Bespoke Book Jacket / Uploaded Cover Preview */}
-                  <div className="relative h-60 overflow-hidden border-b border-[#E2D9C9]">
-                    {coverImage ? (
-                      <img
-                        src={coverImage}
-                        alt={`Book cover of ${book.titleEn} by Saghir Tabessum`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div
-                        className="w-full h-full p-6 flex flex-col justify-between relative"
-                        style={{
-                          backgroundColor: book.coverPalette.bg,
-                          color: book.coverPalette.text,
-                        }}
+            {filteredBooks.map((book) => (
+              <article
+                key={book.id}
+                onClick={() => setSelectedBook(book)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedBook(book);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open details for ${book.titleEn}`}
+                className="group cursor-pointer bg-[#161411] border border-white/10 hover:border-[#D4AF6A]/65 transition-colors duration-200 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#D4AF6A]"
+              >
+                {/* Velvet Book Pedestal Stage */}
+                <div className="pt-8 pb-7 px-6 bg-gradient-to-b from-[#1D1A16] to-[#14120F] border-b border-white/8 flex items-center justify-center">
+                  <div className="pr-3">
+                    <HardcoverArtwork
+                      book={book}
+                      customCover={customCovers[book.id] || book.coverSrc}
+                      size="card"
+                    />
+                  </div>
+                </div>
+
+                {/* Monograph Card Text */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#9E9587]">
+                      <span className="font-mono tabular-nums text-[#D4AF6A]">
+                        Vol. {book.volumeNumber}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{book.publicationOrigin}</span>
+                    </div>
+
+                    <h3 className="mt-2.5 font-serif text-2xl font-semibold text-[#FAF6EE] group-hover:text-[#D4AF6A] transition-colors">
+                      {book.titleEn}
+                    </h3>
+
+                    <p
+                      dir="rtl"
+                      className="mt-1 font-nastaleeq-tight text-xl text-[#CFC7BA] text-right"
+                    >
+                      {book.titleUr}
+                    </p>
+
+                    {book.awardHighlight && (
+                      <p className="mt-2.5 text-xs font-medium text-[#D4AF6A]">
+                        {book.awardHighlight}
+                      </p>
+                    )}
+
+                    {scriptMode === 'ur' ? (
+                      <p
+                        dir="rtl"
+                        className="mt-3 font-nastaleeq-tight text-base text-[#BDB4A6] text-right line-clamp-3"
                       >
-                        {/* Architectural Book Spine Binding Detail */}
-                        <div
-                          className="absolute inset-y-0 left-0 w-3.5 opacity-35"
-                          style={{ backgroundColor: '#000000' }}
-                          aria-hidden="true"
-                        />
-                        <div
-                          className="absolute inset-3.5 border pointer-events-none opacity-45"
-                          style={{ borderColor: book.coverPalette.accent }}
-                          aria-hidden="true"
-                        />
-
-                        <div className="relative flex items-center justify-between pl-2 text-[11px] font-mono tracking-wider opacity-85 tabular-nums">
-                          <span>VOL. {book.volumeNumber}</span>
-                          <span style={{ color: book.coverPalette.accent }}>{book.year}</span>
-                        </div>
-
-                        <div className="relative pl-2 text-center my-auto py-2">
-                          <p
-                            dir="rtl"
-                            className="font-nastaleeq-tight text-2xl sm:text-[1.65rem] leading-relaxed"
-                            style={{ color: book.coverPalette.text }}
-                          >
-                            {book.titleUr}
-                          </p>
-                          <p
-                            className="mt-1 font-serif text-sm italic opacity-85 line-clamp-1"
-                            style={{ color: book.coverPalette.accent }}
-                          >
-                            {book.titleEn}
-                          </p>
-                        </div>
-
-                        <div className="relative pl-2 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase opacity-75">
-                          <span>Saghir Tabessum</span>
-                          {book.isbn ? (
-                            <span className="font-mono tabular-nums">ISBN</span>
-                          ) : (
-                            <span>{book.apnaorgListed ? 'APNAORG' : 'Monograph'}</span>
-                          )}
-                        </div>
-                      </div>
+                        {book.synopsisUr}
+                      </p>
+                    ) : (
+                      <p className="mt-3 text-sm leading-relaxed text-[#B6AEA0] line-clamp-3">
+                        {book.synopsisEn}
+                      </p>
                     )}
                   </div>
 
-                  {/* Card Body — Clean Unboxed Metadata (Zero Pills) */}
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6E685E]">
-                        <span className="font-mono tabular-nums text-[#9A6B26]">
-                          No. {book.volumeNumber}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{book.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">{book.year}</span>
-                      </div>
-
-                      <h3 className="mt-2.5 font-serif text-2xl font-semibold text-[#171614] group-hover:text-[#9A6B26] transition-colors">
-                        {book.titleEn}
-                      </h3>
-
-                      <p
-                        dir="rtl"
-                        className="mt-1 font-nastaleeq-tight text-xl text-[#4B4740] text-right"
-                      >
-                        {book.titleUr}
-                      </p>
-
-                      {book.awardHighlight && (
-                        <p className="mt-2.5 text-xs font-medium text-[#1E4438]">
-                          Award: {book.awardHighlight}
-                        </p>
-                      )}
-
-                      {scriptMode === 'ur' ? (
-                        <p
-                          dir="rtl"
-                          className="mt-3 font-nastaleeq-tight text-base text-[#4B4740] text-right line-clamp-3"
-                        >
-                          {book.synopsisUr}
-                        </p>
-                      ) : (
-                        <p className="mt-3 text-sm leading-relaxed text-[#4B4740] line-clamp-3">
-                          {book.synopsisEn}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-[#ECE4D5] flex items-center justify-between text-xs">
-                      <span className="font-mono text-[#6E685E] tabular-nums truncate max-w-[65%]">
-                        {book.isbn ? `ISBN ${book.isbn}` : book.editionScript}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-[#171614] group-hover:text-[#9A6B26] whitespace-nowrap shrink-0">
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Read Intro</span>
-                      </span>
-                    </div>
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span className="font-mono text-[#8E8679] tabular-nums truncate max-w-[65%]">
+                      {book.isbn ? `ISBN ${book.isbn}` : book.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF6EE] group-hover:text-[#D4AF6A] whitespace-nowrap shrink-0">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>Read Details</span>
+                    </span>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>
 
-      {/* Book Monograph Detail Modal / Drawer */}
+      {/* Luxury Book Monograph Modal */}
       {selectedBook && (
         <div
-          className="fixed inset-0 z-50 bg-[#171614]/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="book-modal-title"
           onClick={() => setSelectedBook(null)}
         >
           <div
-            className="bg-[#FBF8F3] border border-[#D8CEBC] w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="bg-[#FAF6EE] text-[#161412] border border-[#D4AF6A]/45 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="sticky top-0 z-10 bg-[#FBF8F3]/95 backdrop-blur-xs px-6 sm:px-8 py-4 border-b border-[#E2D9C9] flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-[#6E685E]">
-                <span className="font-mono text-[#9A6B26] tabular-nums">
+            {/* Modal Top Bar */}
+            <div className="sticky top-0 z-10 bg-[#14120F] text-[#FAF6EE] px-6 sm:px-8 py-4 border-b border-[#D4AF6A]/25 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 text-xs text-[#BFB6A7]">
+                <span className="font-mono text-[#D4AF6A] tabular-nums">
                   Volume {selectedBook.volumeNumber} of 11
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>{selectedBook.category}</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">{selectedBook.year}</span>
+                <span>{selectedBook.publicationOrigin}</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelectedBook(null)}
                 aria-label="Close book details"
-                className="inline-flex items-center justify-center w-9 h-9 text-[#171614] hover:text-[#9A6B26] border border-[#E2D9C9] hover:border-[#9A6B26] transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 text-[#FAF6EE] hover:text-[#D4AF6A] border border-white/20 hover:border-[#D4AF6A] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Modal Content */}
-            <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
-              {/* Left Cover & Cover Upload Column */}
+            {/* Modal Body */}
+            <div className="p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-9">
+              {/* Left Cover & Upload Column */}
               <div className="md:col-span-5 flex flex-col">
-                <div className="aspect-[3/4] border border-[#D8CEBC] overflow-hidden bg-[#ECE4D5]">
-                  {customCovers[selectedBook.id] || selectedBook.coverSrc ? (
-                    <img
-                      src={customCovers[selectedBook.id] || selectedBook.coverSrc}
-                      alt={`Cover of ${selectedBook.titleEn}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                <div className="p-5 bg-[#14120F] border border-[#2C2822] flex items-center justify-center">
+                  <div className="w-full max-w-[240px] pr-3">
+                    <HardcoverArtwork
+                      book={selectedBook}
+                      customCover={customCovers[selectedBook.id] || selectedBook.coverSrc}
+                      size="modal"
                     />
-                  ) : (
-                    <div
-                      className="w-full h-full p-7 flex flex-col justify-between relative"
-                      style={{
-                        backgroundColor: selectedBook.coverPalette.bg,
-                        color: selectedBook.coverPalette.text,
-                      }}
-                    >
-                      <div
-                        className="absolute inset-y-0 left-0 w-4 opacity-35 bg-black"
-                        aria-hidden="true"
-                      />
-                      <div
-                        className="absolute inset-4 border opacity-45 pointer-events-none"
-                        style={{ borderColor: selectedBook.coverPalette.accent }}
-                        aria-hidden="true"
-                      />
-                      <div className="relative pl-2 flex justify-between text-xs font-mono tabular-nums opacity-85">
-                        <span>VOL. {selectedBook.volumeNumber}</span>
-                        <span style={{ color: selectedBook.coverPalette.accent }}>
-                          {selectedBook.year}
-                        </span>
-                      </div>
-
-                      <div className="relative pl-2 text-center my-auto">
-                        <p
-                          dir="rtl"
-                          className="font-nastaleeq text-3xl leading-relaxed"
-                          style={{ color: selectedBook.coverPalette.text }}
-                        >
-                          {selectedBook.titleUr}
-                        </p>
-                        <p
-                          className="mt-3 font-serif text-base italic"
-                          style={{ color: selectedBook.coverPalette.accent }}
-                        >
-                          {selectedBook.titleEn}
-                        </p>
-                      </div>
-
-                      <div className="relative pl-2 text-center text-[11px] uppercase tracking-[0.16em] opacity-80">
-                        Saghir Tabessum · صغیر تبسم
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
 
-                {/* Book Cover Uploader (URL.createObjectURL) */}
+                {/* Owner Cover Photo Upload */}
                 <div className="mt-4 space-y-2.5">
                   <input
                     ref={coverFileInputRef}
@@ -421,111 +480,104 @@ export function BooksCatalogue({
                   <button
                     type="button"
                     onClick={() => coverFileInputRef.current?.click()}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#171614] text-[#FBF8F3] hover:bg-[#9A6B26] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase bg-[#161412] text-[#FAF6EE] hover:bg-[#9A6E28] transition-colors"
                   >
                     <Upload className="w-3.5 h-3.5" />
-                    <span>Upload / Swap Book Cover Photo</span>
+                    <span>Attach Photographed Cover</span>
                   </button>
 
                   {customCovers[selectedBook.id] && (
                     <button
                       type="button"
                       onClick={() => onResetBookCover(selectedBook.id)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs text-[#4B4740] border border-[#D8CEBC] hover:border-[#171614] hover:text-[#171614] transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs text-[#4A453D] border border-[#D8CCB7] hover:border-[#161412] hover:text-[#161412] transition-colors"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Restore Typographic Jacket</span>
+                      <span>Restore Hardcover Edition Art</span>
                     </button>
                   )}
-                  <p className="text-[11px] text-[#6E685E] leading-relaxed">
-                    Attach your own photographed cover image for instant preview on this monograph.
-                  </p>
                 </div>
               </div>
 
-              {/* Right Details & Introductions Column */}
+              {/* Right Details Column */}
               <div className="md:col-span-7 flex flex-col justify-between space-y-6">
                 <div>
                   <h3
                     id="book-modal-title"
-                    className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614]"
+                    className="font-serif text-3xl sm:text-4xl font-semibold text-[#161412]"
                   >
                     {selectedBook.titleEn}
                   </h3>
                   <p
                     dir="rtl"
-                    className="mt-2 font-nastaleeq text-2xl sm:text-3xl text-[#9A6B26] text-right"
+                    className="mt-2 font-nastaleeq text-2xl sm:text-3xl text-[#9A6E28] text-right"
                   >
                     {selectedBook.titleUr}
                   </p>
                   {selectedBook.titleGurmukhi && (
-                    <p className="mt-1 text-sm text-[#6E685E]">
-                      Gurmukhi Edition Title: {selectedBook.titleGurmukhi}
+                    <p className="mt-1 text-sm text-[#70685D]">
+                      Gurmukhi Title: {selectedBook.titleGurmukhi}
                     </p>
                   )}
 
-                  {/* Bibliographic Metadata DL */}
-                  <dl className="mt-5 divide-y divide-[#E2D9C9] border-y border-[#E2D9C9] text-xs sm:text-sm">
-                    <div className="py-2.5 flex justify-between gap-4">
-                      <dt className="text-[#6E685E]">Publication / Status</dt>
-                      <dd className="text-[#171614] font-medium text-right">
-                        {selectedBook.year} · {selectedBook.publisherNote}
+                  <dl className="mt-5 divide-y divide-[#E3DAC8] border-y border-[#E3DAC8] text-xs sm:text-sm">
+                    <div className="py-3 flex justify-between gap-4">
+                      <dt className="text-[#70685D]">Publication</dt>
+                      <dd className="text-[#161412] font-medium text-right">
+                        {selectedBook.publicationOrigin}
                       </dd>
                     </div>
-                    <div className="py-2.5 flex justify-between gap-4">
-                      <dt className="text-[#6E685E]">Script &amp; Imprint</dt>
-                      <dd className="text-[#171614] text-right">{selectedBook.editionScript}</dd>
+                    <div className="py-3 flex justify-between gap-4">
+                      <dt className="text-[#70685D]">Imprint &amp; Edition</dt>
+                      <dd className="text-[#161412] text-right">{selectedBook.publisherNote}</dd>
+                    </div>
+                    <div className="py-3 flex justify-between gap-4">
+                      <dt className="text-[#70685D]">Script</dt>
+                      <dd className="text-[#161412] text-right">{selectedBook.editionScript}</dd>
                     </div>
                     {selectedBook.isbn && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-[#6E685E]">ISBN-13</dt>
-                        <dd className="font-mono text-[#171614] tabular-nums">
+                      <div className="py-3 flex justify-between gap-4">
+                        <dt className="text-[#70685D]">ISBN-13</dt>
+                        <dd className="font-mono text-[#161412] tabular-nums">
                           {selectedBook.isbn}
                         </dd>
                       </div>
                     )}
                     {selectedBook.awardHighlight && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-[#6E685E]">Recognition</dt>
-                        <dd className="text-[#1E4438] font-medium text-right">
+                      <div className="py-3 flex justify-between gap-4">
+                        <dt className="text-[#70685D]">Distinction</dt>
+                        <dd className="text-[#122620] font-semibold text-right">
                           {selectedBook.awardHighlight}
                         </dd>
                       </div>
                     )}
                   </dl>
 
-                  {/* English & Urdu Literary Introductions */}
-                  <div className="mt-6 space-y-4">
+                  <div className="mt-6 space-y-5">
                     <div>
-                      <h4 className="text-xs font-medium uppercase tracking-wider text-[#9A6B26] mb-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6E28] mb-2">
                         Literary Introduction
                       </h4>
-                      <p className="text-sm leading-relaxed text-[#2C2925]">
+                      <p className="text-sm leading-relaxed text-[#2D2924]">
                         {selectedBook.synopsisEn}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#ECE4D5]">
+                    <div className="pt-4 border-t border-[#E3DAC8]">
                       <h4
                         dir="rtl"
-                        className="font-nastaleeq-tight text-base text-[#9A6B26] text-right mb-1"
+                        className="font-nastaleeq-tight text-base text-[#9A6E28] text-right mb-1"
                       >
-                        تعارفِ کتاب (اردو / پنجابی)
+                        تعارفِ کتاب
                       </h4>
-                      <p
-                        dir="rtl"
-                        className="font-nastaleeq text-lg text-[#171614] text-right"
-                      >
+                      <p dir="rtl" className="font-nastaleeq text-lg text-[#161412] text-right">
                         {selectedBook.synopsisUr}
                       </p>
                     </div>
 
                     {selectedBook.excerptUr && (
-                      <div className="py-4 border-y border-[#D8CEBC]">
-                        <p
-                          dir="rtl"
-                          className="font-nastaleeq text-xl text-[#171614] text-right"
-                        >
+                      <div className="py-4 border-y border-[#D8CCB7]">
+                        <p dir="rtl" className="font-nastaleeq text-xl text-[#161412] text-right">
                           {selectedBook.excerptUr}
                         </p>
                       </div>
@@ -533,16 +585,14 @@ export function BooksCatalogue({
                   </div>
                 </div>
 
-                {/* Archival External Links */}
-                <div className="pt-4 border-t border-[#E2D9C9] flex flex-wrap items-center gap-4">
+                {/* Reader & Inquiry Actions (Zero Wikipedia/Wikidata ads) */}
+                <div className="pt-4 border-t border-[#E3DAC8] flex flex-wrap items-center gap-4">
                   <a
-                    href={selectedBook.urduWikiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#171614] text-[#FBF8F3] hover:bg-[#9A6B26] transition-colors whitespace-nowrap shrink-0"
+                    href="#invitations"
+                    onClick={() => setSelectedBook(null)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-[#161412] text-[#FAF6EE] hover:bg-[#9A6E28] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Urdu Wikipedia Book Article</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Inquire About Book / Launch</span>
                   </a>
 
                   {selectedBook.apnaorgUrl && (
@@ -550,9 +600,9 @@ export function BooksCatalogue({
                       href={selectedBook.apnaorgUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#171614] border border-[#D8CEBC] hover:border-[#9A6B26] hover:text-[#9A6B26] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#161412] border border-[#D4C8B4] hover:border-[#9A6E28] hover:text-[#9A6E28] transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>View on APNAORG.COM</span>
+                      <span>Digital Archive (APNAORG)</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}

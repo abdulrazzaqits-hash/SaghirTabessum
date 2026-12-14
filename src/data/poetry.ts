@@ -1,12 +1,6 @@
 /**
  * Punjabi Poetry Anthology of Saghir Tabessum (صغیر تبسم)
- * ---------------------------------------------------------------------------
- * DEVELOPER / OWNER GUIDE:
- * All verses render in `dir="rtl"` using 'Jameel Noori Nastaleeq' with
- * 'Noto Nastaliq Urdu' webfont fallback and generous calligraphic line-height.
- *
- * To add additional verified Punjabi poems from PunjabFolk or published
- * editions, append a new `PoemEntry` object to `POETRY_ANTHOLOGY` below.
+ * All verses render right-to-left in Jameel Noori Nastaleeq with Noto Nastaliq Urdu fallback.
  */
 
 export type PoemCategory = 'Long Nazm' | 'Ghazal & Lyric' | 'Social & Cultural Voice';
@@ -21,9 +15,7 @@ export interface PoemEntry {
   year: string;
   themeEn: string;
   sourceNote: string;
-  /** Array of stanzas; each stanza is an array of Punjabi lines in Shahmukhi script */
   stanzasUr: string[][];
-  /** Optional Roman transliteration / English literary note for multilingual readers */
   transliterationSnippet: string;
   editorialNoteEn: string;
   editorialNoteUr: string;
@@ -36,11 +28,11 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     titleUr: 'اُردو بولن والیے کُڑیے',
     titleEn: 'Urdu Bolan Waliye Kuriye',
     collectionUr: 'اُردو بولن والیے کُڑیے (2024ء)',
-    collectionEn: 'Urdu Bolan Waliye Kuriye (2024 · Syed Waris Shah Award)',
+    collectionEn: 'Urdu Bolan Waliye Kuriye · 2024 National Award',
     category: 'Long Nazm',
     year: '2024',
     themeEn: 'Punjabi Heritage, Sufi Memory & Cultural Identity',
-    sourceNote: 'Published in Shahmukhi & Gurmukhi · ISBN 978-627-7546-05-8',
+    sourceNote: 'Published in Pakistan & India · ISBN 978-627-7546-05-8',
     featured: true,
     stanzasUr: [
       [
@@ -70,7 +62,7 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     transliterationSnippet:
       'Urdu bolan waliye kuriye, tun ki jaanein / Waris Shah di Heer kahani, Bulleh Shah de pair de ghungroo / Shah Hussain di suchal kafi, Aadam-zaad di pehli maafi...',
     editorialNoteEn:
-      'Saghir Tabessum’s signature long poem celebrates the sensory richness of Punjabi village life and classical Sufi mysticism—from Waris Shah’s Heer and Bulleh Shah’s anklets to dawn dew, spinning wheels, and courtyard warmth. Winner of the Pakistan Academy of Letters Syed Waris Shah Award.',
+      'Saghir Tabessum’s landmark long poem celebrates the sensory soul of Punjab and its classical Sufi lineage—from Waris Shah’s Heer and Bulleh Shah’s anklets to dawn dew, spinning wheels, and courtyard hospitality. Honoured with the Syed Waris Shah National Award by the Pakistan Academy of Letters.',
     editorialNoteUr:
       'صغیر تبسم کی یہ شہرہ آفاق طویل نظم پنجاب کی صوفی روایت، دیہاتی مناظر اور مادری زبان کی مٹھاس کا مرقع ہے۔ پاکستان اور بھارت دونوں خطوں میں یکساں مقبول اس نظم پر انہیں سید وارث شاہ قومی ادبی ایوارڈ ملا۔',
   },
@@ -78,12 +70,12 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     id: 'sakht-saza-ton-baad',
     titleUr: 'سخت سزا توں بعد',
     titleEn: 'Sakht Saza Ton Baad',
-    collectionUr: 'سخت سزا توں بعد (APNAORG)',
-    collectionEn: 'Sakht Saza Ton Baad (Archived on APNAORG.COM)',
+    collectionUr: 'سخت سزا توں بعد (بھارت، 2026ء)',
+    collectionEn: 'Sakht Saza Ton Baad · Published in India, 2026',
     category: 'Ghazal & Lyric',
-    year: 'Selected',
+    year: '2026',
     themeEn: 'Devotion, Heartbreak & Lyrical Intensity',
-    sourceNote: 'APNAORG.COM Digital Archive · Selected Punjabi Verses',
+    sourceNote: '2026 India Edition · Selected Punjabi Verses',
     stanzasUr: [
       [
         'اُس نے تکیا، تک کے مُکھڑا پھیر لِیا',
@@ -97,9 +89,9 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     transliterationSnippet:
       'Us ne takiya, tak ke mukhra pher liya / Jee nayi sakiya aidi sakht saza ton baad / Aj ton kul hayaati tere naam kure / Aj ton sabh kujh tun ein ik Khuda ton baad.',
     editorialNoteEn:
-      'Exemplifying Saghir Tabessum’s lyrical concision, these couplets distill emotional vulnerability and complete devotion into effortless spoken Punjabi meter.',
+      'Title verses from Saghir Tabessum’s newest 2026 collection published in India—distilling emotional vulnerability and complete devotion into effortless spoken Punjabi cadence.',
     editorialNoteUr:
-      'سادہ مگر گہرے جذباتی اثر سے لبریز یہ اشعار صغیر تبسم کے غزلیہ اسلوب اور پنجابی زبان پر ان کی قدرت کا عمدہ نمونہ ہیں۔',
+      '2026ء میں بھارت سے شائع ہونے والے مجموعے «سخت سزا توں بعد» کے یہ مقبول اشعار سادگی، گہرے جذباتی اثر اور پنجابی زبان پر شاعر کی قدرت کا عمدہ نمونہ ہیں۔',
   },
   {
     id: 'hor-mohabbat-nahin-karni',
@@ -108,9 +100,9 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     collectionUr: 'ہور محبت نہیں کرنی',
     collectionEn: 'Hor Mohabbat Nahin Karni',
     category: 'Ghazal & Lyric',
-    year: 'Selected',
+    year: 'Mushaira Classic',
     themeEn: 'Longing, Resolve & Romantic Memory',
-    sourceNote: 'Widely Recited Mushaira Poem · East & West Punjab Editions',
+    sourceNote: 'Acclaimed Mushaira Recitation · East & West Punjab Editions',
     stanzasUr: [
       [
         'پچھلے سال وی سوچیا سی کہ ہور محبت نہیں کرنی',
@@ -120,7 +112,7 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     transliterationSnippet:
       'Pichle saal vi sochiya si ke hor mohabbat nahin karni / Dil kise nu nahin dena, jaan tali te nahin dharni...',
     editorialNoteEn:
-      'One of Saghir Tabessum’s most requested Mushaira recitations, contrasting the yearly vow to guard one’s heart against the inevitability of love. Full stanzas from the published volume or PunjabFolk can be appended directly in src/data/poetry.ts.',
+      'One of Saghir Tabessum’s most requested Mushaira recitations across Lahore, Bahawalnagar, Chandigarh, and overseas gatherings—capturing the timeless duel between quiet resolve and the gravity of love.',
     editorialNoteUr:
       'مشاعروں اور ادبی محفلوں میں بے پناہ داد پانے والی یہ مقبول نظم دل کے عہد و پیمان اور محبت کی سرشاری کے درمیان حسین کشمکش کو بیان کرتی ہے۔',
   },
@@ -133,7 +125,7 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     category: 'Social & Cultural Voice',
     year: '2010',
     themeEn: 'Social Conscience, Anxiety & Human Empathy',
-    sourceNote: 'Selected Contemporary Punjabi Nazm · PunjabFolk Ready',
+    sourceNote: 'Contemporary Punjabi Nazm · Collected Editions',
     stanzasUr: [
       [
         'سارے منظر دُھندلے دُھندلے',
@@ -145,8 +137,8 @@ export const POETRY_ANTHOLOGY: PoemEntry[] = [
     transliterationSnippet:
       'Saare manzar dhundle dhundle / Saariyan shaklan dariyan / Sabh de rang ne udde udde / Sabh diyan akhaan mariyan...',
     editorialNoteEn:
-      'A stark, rhythmic social nazm reflecting the psychological weight of economic hardship and collective uncertainty—hallmarks of Saghir Tabessum’s empathetic solidarity with ordinary people.',
+      'A stark, rhythmic social nazm capturing the silent weight of hardship and collective yearning—hallmarks of Saghir Tabessum’s empathetic solidarity with ordinary people.',
     editorialNoteUr:
-      'عصرِ حاضر کی گھٹن، سماجی کرب اور عام انسان کے باطنی خوف کی علامتی عکاسی کرتی ہوئی ایک مؤثر جدید پنجابی نظم۔',
+      'عصرِ حاضر کی گھٹن، سماجی کرب اور عام انسان کے باطنی احساس کی علامتی عکاسی کرتی ہوئی ایک مؤثر جدید پنجابی نظم۔',
   },
 ];

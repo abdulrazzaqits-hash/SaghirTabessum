@@ -6,23 +6,29 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --font-nastaleeq: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alvi Nastaleeq", "Nafees Nastaleeq", serif;
 
-  --color-parchment: #FBF8F3;
-  --color-limestone: #F3EDE2;
-  --color-vellum: #ECE4D5;
-  --color-ink: #171614;
-  --color-ink-soft: #4B4740;
-  --color-ink-muted: #6E685E;
-  --color-hairline: #E2D9C9;
-  --color-brass: #9A6B26;
-  --color-brass-dark: #7B531A;
-  --color-forest: #1E4438;
+  --color-obsidian: #0D0C0A;
+  --color-obsidian-soft: #161411;
+  --color-parchment: #FAF6EE;
+  --color-limestone: #F2ECE0;
+  --color-ink: #161412;
+  --color-ink-soft: #4A453D;
+  --color-ink-muted: #70685D;
+  --color-gold: #D4AF6A;
+  --color-gold-deep: #9A6E28;
+  --color-forest: #122620;
 }
 
 @layer base {
   html {
-    background-color: #FBF8F3;
-    color: #171614;
+    background-color: #0D0C0A;
+    color: #161412;
     font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #FAF6EE;
+    color: #161412;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-editorial {
@@ -39,7 +45,7 @@
   font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alvi Nastaleeq", "Nafees Nastaleeq", serif;
   direction: rtl;
   unicode-bidi: isolate;
-  line-height: 2.3;
+  line-height: 2.35;
   letter-spacing: 0;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
@@ -54,13 +60,46 @@
 
 .editorial-dropcap::first-letter {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 3.6rem;
+  font-size: 4rem;
   font-weight: 600;
-  line-height: 0.85;
+  line-height: 0.82;
   float: left;
-  margin-right: 0.75rem;
-  margin-top: 0.25rem;
-  color: #9A6B26;
+  margin-right: 0.85rem;
+  margin-top: 0.3rem;
+  color: #9A6E28;
+}
+
+/* Luxury 3D Hardcover Book Silhouette */
+.book-hardcover {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    -1px 0 0 rgba(255, 255, 255, 0.08) inset,
+    6px 0 0 -1px #EDE4D3,
+    7px 0 0 -1px #C8BCAA,
+    11px 0 0 -2px #E5DAC6,
+    12px 0 0 -2px #B8AB98,
+    0 22px 40px -14px rgba(0, 0, 0, 0.55);
+}
+
+.group:hover .book-hardcover,
+.book-hardcover-lift:hover {
+  transform: translateY(-6px) rotateY(-4deg);
+  box-shadow:
+    -1px 0 0 rgba(255, 255, 255, 0.12) inset,
+    7px 0 0 -1px #F3ECE0,
+    8px 0 0 -1px #C8BCAA,
+    13px 0 0 -2px #E5DAC6,
+    14px 0 0 -2px #B8AB98,
+    0 30px 52px -14px rgba(0, 0, 0, 0.72);
+}
+
+/* Subtle archival warm glow for obsidian stages */
+.obsidian-stage-glow {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 75% 32%, rgba(212, 175, 106, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 15% 80%, rgba(30, 68, 56, 0.16), transparent 72%);
 }
 
 @media (prefers-reduced-motion: reduce) {
