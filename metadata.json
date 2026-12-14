@@ -1,0 +1,8 @@
+{
+  "name": "Saghir Tabessum — Punjabi Poet, Author & Literary Archive",
+  "description": "Official literary portfolio, 11-book bibliography, Punjabi poetry anthology in Jameel Noori Nastaleeq, and Mushaira invitation desk for Pakistani Punjabi poet and educator Saghir Tabessum (صغیر تبسم).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

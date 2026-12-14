@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-nastaleeq: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alvi Nastaleeq", "Nafees Nastaleeq", serif;
+
+  --color-parchment: #FBF8F3;
+  --color-limestone: #F3EDE2;
+  --color-vellum: #ECE4D5;
+  --color-ink: #171614;
+  --color-ink-soft: #4B4740;
+  --color-ink-muted: #6E685E;
+  --color-hairline: #E2D9C9;
+  --color-brass: #9A6B26;
+  --color-brass-dark: #7B531A;
+  --color-forest: #1E4438;
+}
+
+@layer base {
+  html {
+    background-color: #FBF8F3;
+    color: #171614;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-nastaleeq {
+  font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alvi Nastaleeq", "Nafees Nastaleeq", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.3;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-nastaleeq-tight {
+  font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alvi Nastaleeq", "Nafees Nastaleeq", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.25rem;
+  color: #9A6B26;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
