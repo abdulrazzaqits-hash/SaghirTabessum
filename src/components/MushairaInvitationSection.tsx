@@ -327,21 +327,18 @@ export function MushairaInvitationSection({ scriptMode }: MushairaInvitationSect
               </div>
             </form>
 
-            {/* Embossed Invitation Letter Preview */}
+            {/* Direct Email Prompt Box */}
             <div className="mt-9 pt-7 border-t border-[#DDD2BE]">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6E28]">
-                  Live Invitation Letter Preview
-                </p>
-                <span className="font-mono text-[11px] text-[#70685D]">
+              <div className="mb-3">
+                <a
+                  href={`mailto:${POET_PROFILE.contact.email}`}
+                  className="font-mono text-xs font-semibold tracking-wide text-[#9A6E28] hover:text-[#161412] transition-colors"
+                >
                   {POET_PROFILE.contact.email}
-                </span>
+                </a>
               </div>
-              <div className="bg-[#FAF6EE] border border-[#DDD2BE] p-5 text-xs leading-relaxed text-[#2D2924] whitespace-pre-wrap font-mono">
-                <p className="font-semibold text-[#161412] pb-2.5 mb-2.5 border-b border-[#E6DDCC]">
-                  Subject: {formattedSubject}
-                </p>
-                {formattedBody}
+              <div className="bg-[#FAF6EE] border border-[#DDD2BE] p-5 text-sm leading-relaxed text-[#2D2924]">
+                Write your message and send an email to Saghir Tabessum.
               </div>
             </div>
           </div>
