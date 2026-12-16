@@ -256,9 +256,23 @@ export function BooksCatalogue({
                   {book.synopsisEn}
                 </p>
 
-                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#D4AF6A] group-hover:text-[#FAF6EE] transition-colors">
-                  <span>Open Monograph</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#D4AF6A] group-hover:text-[#FAF6EE] transition-colors">
+                    <span>Open Monograph</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                  {book.apnaorgUrl && (
+                    <a
+                      href={book.apnaorgUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CFC7BA] hover:text-[#D4AF6A] underline underline-offset-4 transition-colors"
+                    >
+                      <span>Read on APNAORG</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -404,10 +418,23 @@ export function BooksCatalogue({
                     )}
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#8E8679] tabular-nums truncate max-w-[65%]">
-                      {book.isbn ? `ISBN ${book.isbn}` : book.category}
-                    </span>
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+                    {book.apnaorgUrl ? (
+                      <a
+                        href={book.apnaorgUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 font-medium text-[#D4AF6A] hover:text-[#FAF6EE] transition-colors truncate"
+                      >
+                        <span>APNAORG</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[#8E8679] tabular-nums truncate max-w-[60%]">
+                        {book.isbn ? `ISBN ${book.isbn}` : book.category}
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF6EE] group-hover:text-[#D4AF6A] whitespace-nowrap shrink-0">
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Read Details</span>
@@ -602,7 +629,7 @@ export function BooksCatalogue({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#161412] border border-[#D4C8B4] hover:border-[#9A6E28] hover:text-[#9A6E28] transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Digital Archive (APNAORG)</span>
+                      <span>Read Book on APNAORG</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
