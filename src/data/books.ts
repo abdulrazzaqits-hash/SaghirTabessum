@@ -41,8 +41,35 @@ export interface BookEntry {
 
 export const BOOKS_CATALOGUE: BookEntry[] = [
   {
-    id: 'sakht-saza-ton-baad',
+    id: 'rail-gaddi',
     volumeNumber: '01',
+    titleEn: 'Rail Gaddi',
+    titleUr: 'ریل گڈی',
+    titleGurmukhi: 'ਰੇਲ ਗੱਡੀ',
+    year: 'Nov 2026',
+    isbn: '978-627-7546-17-5',
+    category: 'Pakistan Edition',
+    publicationOrigin: 'Lahore, Pakistan · November 2026',
+    editionScript: 'Autobiography · Shahmukhi & Gurmukhi Editions',
+    publisherNote: 'Print Media Publications, Lahore · Autobiography & Bahawalnagar Chronicle',
+    featuredBadge: 'Latest Autobiography · November 2026',
+    apnaorgListed: true,
+    apnaorgUrl: 'https://apnaorg.com/wp/books/gurmukhi-poe-rail-gaddi-saghir-tabbasum/',
+    coverSrc: '/assets/aistudio/Rail_Gaddi_by_Saghir_Tabessum_Nov_2026_7ced48c9.png',
+    coverPalette: {
+      bg: '#1E1813',
+      spine: '#110D0A',
+      accent: '#E2B459',
+      text: '#FAF5EC',
+    },
+    synopsisEn:
+      'Published in November 2026 by Print Media Publications (Lahore, Pakistan), "Rail Gaddi" is Saghir Tabessum’s deeply personal autobiography. Tracing the journey of his life in Bahawalnagar, the book weaves personal memoir with an evocative chronicle of Bahawalnagar’s geography and forty years of social, cultural, and urban history—preserving the living memory of the city and its railway era for generations to come.',
+    synopsisUr:
+      'نومبر 2026ء میں پرنٹ میڈیا پبلیکیشنز (لاہور، پاکستان) سے شائع ہونے والی صغیر تبسم کی خودنوشت سوانح عمری «ریل گڈی»۔ اس کتاب میں شاعر نے بہاولنگر میں گزرنے والی اپنی زندگی کی داستان کے ساتھ ساتھ گزشتہ چالیس برسوں پر محیط بہاولنگر کی جغرافیائی صورتحال اور تہذیبی و سماجی تاریخ کو نہایت دلنشیں انداز میں محفوظ کیا ہے۔',
+  },
+  {
+    id: 'sakht-saza-ton-baad',
+    volumeNumber: '02',
     titleEn: 'Sakht Saza Ton Baad',
     titleUr: 'سخت سزا توں بعد',
     titleGurmukhi: 'ਸਖ਼ਤ ਸਜ਼ਾ ਤੋਂ ਬਾਅਦ',
@@ -50,8 +77,8 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
     category: 'India Edition',
     publicationOrigin: 'Published in India · 2026',
     editionScript: 'Gurmukhi Punjabi · Edited by Dr. Sandeep Singh (ਡਾ. ਸੰਦੀਪ ਸਿੰਘ)',
-    publisherNote: 'Latest 2026 Publication from India · Edited by Dr. Sandeep Singh · APNAORG Edition',
-    featuredBadge: 'New 2026 Release · India',
+    publisherNote: '2026 Publication from India · Edited by Dr. Sandeep Singh · APNAORG Edition',
+    featuredBadge: '2026 India Release',
     apnaorgListed: true,
     apnaorgUrl: 'https://apnaorg.com/wp/books/gurmukhi-poe-sakht-saza-ton-baad-saghir-tabbasum/',
     coverSrc: '/assets/aistudio/Sakht_Saza_Tun_Baad_2643278a.jpg',
@@ -62,14 +89,14 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
       text: '#FAF5EC',
     },
     synopsisEn:
-      'Published in 2026 from India and edited in Gurmukhi by Dr. Sandeep Singh, "Sakht Saza Ton Baad" is Saghir Tabessum’s newest Punjabi poetry collection. Marked by aching emotional clarity, classical lyrical balance, and luminous candor, the book captures devotion, parting, and inner resilience—and is digitally archived in Gurmukhi on APNAORG.COM.',
+      'Published in 2026 from India and edited in Gurmukhi by Dr. Sandeep Singh, "Sakht Saza Ton Baad" is Saghir Tabessum’s acclaimed 2026 Punjabi poetry collection. Marked by aching emotional clarity, classical lyrical balance, and luminous candor, the book captures devotion, parting, and inner resilience—and is digitally archived in Gurmukhi on APNAORG.COM.',
     synopsisUr:
-      '2026ء میں بھارت سے شائع ہونے والا صغیر تبسم کا تازہ ترین پنجابی شعری مجموعہ «سخت سزا توں بعد» (گرمکھی مرتب: ڈاکٹر سندیپ سنگھ)۔ گہرے جذباتی تاثر، کلاسیکی رچاؤ اور دل کو چھو لینے والے اشعار پر مشتمل یہ کتاب مشرقی اور مغربی پنجاب کے قارئین میں بے حد مقبول ہو رہی ہے اور APNAORG.COM پر بھی دستیاب ہے۔',
+      '2026ء میں بھارت سے شائع ہونے والا صغیر تبسم کا مقبول پنجابی شعری مجموعہ «سخت سزا توں بعد» (گرمکھی مرتب: ڈاکٹر سندیپ سنگھ)۔ گہرے جذباتی تاثر، کلاسیکی رچاؤ اور دل کو چھو لینے والے اشعار پر مشتمل یہ کتاب مشرقی اور مغربی پنجاب کے قارئین میں بے حد مقبول ہو رہی ہے اور APNAORG.COM پر بھی دستیاب ہے۔',
     excerptUr: 'اُس نے تکیا، تک کے مُکھڑا پھیر لِیا — جی نئیں سکیا ایڈی سخت سزا توں بعد',
   },
   {
     id: 'urdu-bolan-waliye-kuriye',
-    volumeNumber: '02',
+    volumeNumber: '03',
     titleEn: 'Urdu Bolan Waliye Kuriye',
     titleUr: 'اُردو بولن والیے کُڑیے',
     titleGurmukhi: 'ਉਰਦੂ ਬੋਲਣ ਵਾਲੀਏ ਕੁੜੀਏ',
@@ -97,7 +124,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'wahgiyon-aar-paar',
-    volumeNumber: '03',
+    volumeNumber: '04',
     titleEn: 'Wahgiyon Aar Paar',
     titleUr: 'واہگیوں آر پار',
     titleGurmukhi: 'ਵਾਹਗਿਓਂ ਆਰ ਪਾਰ',
@@ -121,7 +148,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'ik-khayal-samandrun-dongha',
-    volumeNumber: '04',
+    volumeNumber: '05',
     titleEn: 'Ik Khayāl Samandrūn̲ Ḍonghā',
     titleUr: 'اک خیال سمندروں ڈونگھا',
     titleGurmukhi: 'ਇੱਕ ਖ਼ਿਆਲ ਸਮੁੰਦਰੋਂ ਡੂੰਘਾ',
@@ -144,7 +171,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'asan-chup-nahin-watni-dharti-te',
-    volumeNumber: '05',
+    volumeNumber: '06',
     titleEn: 'Asān̲ Cup Nahin̲ Vaṭnī Dhartī Te',
     titleUr: 'اساں چُپ نہیں وٹنی دھرتی تے',
     titleGurmukhi: 'ਅਸਾਂ ਚੁੱਪ ਨਹੀਂ ਵੱਟਣੀ ਧਰਤੀ ਤੇ',
@@ -167,7 +194,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'jiyundiyan-mardiyan-asan',
-    volumeNumber: '06',
+    volumeNumber: '07',
     titleEn: 'Jiyūndiyān̲ Mardiyān̲ Āsān̲',
     titleUr: 'جیوندیاں مردیاں آساں',
     titleGurmukhi: 'ਜਿਊਂਦੀਆਂ ਮਰਦੀਆਂ ਆਸਾਂ',
@@ -191,7 +218,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'qaidi-sufne',
-    volumeNumber: '07',
+    volumeNumber: '08',
     titleEn: 'Qaidi Sufne',
     titleUr: 'قیدی سُفنے',
     titleGurmukhi: 'ਕੈਦੀ ਸੁਫ਼ਨੇ',
@@ -215,7 +242,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'koonjan-vichharan-waliyan-ne',
-    volumeNumber: '08',
+    volumeNumber: '09',
     titleEn: 'Koonjan Vichharan Waliyan Ne',
     titleUr: 'کُونجاں وچھڑن والیاں نیں',
     titleGurmukhi: 'ਕੂੰਜਾਂ ਵਿਛੜਨ ਵਾਲੀਆਂ ਨੇ',
@@ -238,7 +265,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'hor-mohabbat-nahin-karni',
-    volumeNumber: '09',
+    volumeNumber: '10',
     titleEn: 'Hor Mohabbat Nahin Karni',
     titleUr: 'ہور محبت نہیں کرنی',
     titleGurmukhi: 'ਹੋਰ ਮੁਹੱਬਤ ਨਹੀਂ ਕਰਨੀ',
@@ -262,7 +289,7 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
   },
   {
     id: 'kook-sarhadon-paar-di',
-    volumeNumber: '10',
+    volumeNumber: '11',
     titleEn: 'Kook Sarhadon Paar Di',
     titleUr: 'کُوک سرحدوں پار دی',
     titleGurmukhi: 'ਕੂਕ ਸਰਹੱਦੋਂ ਪਾਰ ਦੀ',
@@ -282,28 +309,5 @@ export const BOOKS_CATALOGUE: BookEntry[] = [
       'Published in Chandigarh by Saptrishi Publications, "Kook Sarhadon Paar Di" (A Call From Across the Border) gathers poems of peace, shared heritage, and enduring kinship between East and West Punjab.',
     synopsisUr:
       'سپت رشی پبلیکیشنز چندی گڑھ (بھارت) سے شائع ہونے والی اہم شعری تصنیف «کُوک سرحدوں پار دی»، جس میں امن، انسانی بھائی چارے اور پنجابی زبان کے مشترکہ ورثے کی صدا گونجتی ہے۔',
-  },
-  {
-    id: 'intikhab-o-tehqiq-xi',
-    volumeNumber: '11',
-    titleEn: 'Selected Literary Essays & Poetic Anthology',
-    titleUr: 'منتخب ادبی مقالات و پنجابی شعری انتخاب',
-    titleGurmukhi: 'ਚੋਣਵੇਂ ਸਾਹਿਤਕ ਲੇਖ ਅਤੇ ਕਾਵਿ ਸੰਗ੍ਰਹਿ',
-    year: 'Vol. XI',
-    category: 'Research & Criticism',
-    publicationOrigin: 'Pakistan & Cross-Border Print',
-    editionScript: 'Shahmukhi & Gurmukhi Literary Compilation',
-    publisherNote: 'Eleventh Published Creative & Critical Volume',
-    apnaorgListed: false,
-    coverPalette: {
-      bg: '#1A2421',
-      spine: '#0E1412',
-      accent: '#CE9F4E',
-      text: '#FAF6EE',
-    },
-    synopsisEn:
-      'Completing Saghir Tabessum’s eleven published books across poetry, cultural research, and Punjabi literary criticism—bringing together essays, critical appreciations, and curated verses reflecting over two decades of literary devotion.',
-    synopsisUr:
-      'صغیر تبسم کی گیارہ مطبوعہ تخلیقی و تحقیقی کتب کے سلسلے کی تکمیل—جس میں دو دہائیوں پر محیط ادبی مقالات، تنقیدی بصیرت اور منتخب پنجابی شاعری کا نچوڑ شامل ہے۔',
   },
 ];

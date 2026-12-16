@@ -28,9 +28,9 @@ export function HeroSection({
     },
     {
       figure: '2026',
-      titleEn: 'Sakht Saza Ton Baad',
-      titleUr: 'سخت سزا توں بعد',
-      detail: 'Newest Punjabi Poetry Volume · Published in India',
+      titleEn: 'Rail Gaddi · Nov 2026',
+      titleUr: 'ریل گڈی · خودنوشت',
+      detail: 'Autobiography (Lahore) & Sakht Saza Ton Baad (India)',
     },
     {
       figure: '2024',

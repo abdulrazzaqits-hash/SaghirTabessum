@@ -117,8 +117,9 @@ export function BooksCatalogue({
   const [selectedBook, setSelectedBook] = useState<BookEntry | null>(null);
   const coverFileInputRef = useRef<HTMLInputElement>(null);
 
+  const leadAutobiography = BOOKS_CATALOGUE[0];
   const flagshipBooks = useMemo(
-    () => [BOOKS_CATALOGUE[0], BOOKS_CATALOGUE[1]],
+    () => [BOOKS_CATALOGUE[1], BOOKS_CATALOGUE[2]],
     []
   );
 
@@ -195,7 +196,7 @@ export function BooksCatalogue({
               The Collected Works
             </h2>
             <p className="mt-3.5 text-sm sm:text-base text-[#BFB6A7] leading-relaxed">
-              Eleven books of Punjabi poetry, cross-border anthologies, and regional literary history published across India and Pakistan—including the new 2026 India edition <em>Sakht Saza Ton Baad</em> and the national award–winning <em>Urdu Bolan Waliye Kuriye</em>.
+              Eleven books spanning autobiography, Punjabi poetry, cross-border anthologies, and regional literary history—featuring his November 2026 autobiography <em>Rail Gaddi</em>, the 2026 India edition <em>Sakht Saza Ton Baad</em>, and the national award–winning <em>Urdu Bolan Waliye Kuriye</em>.
             </p>
           </div>
 
@@ -206,8 +207,82 @@ export function BooksCatalogue({
           )}
         </motion.div>
 
-        {/* Flagship Dual Spotlight: 2026 New India Release & 2024 National Award Winner */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {/* Lead Spotlight: Latest November 2026 Autobiography — Rail Gaddi */}
+        {leadAutobiography && (
+          <div
+            onClick={() => setSelectedBook(leadAutobiography)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelectedBook(leadAutobiography);
+              }
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label={`Inspect featured autobiography ${leadAutobiography.titleEn}`}
+            className="mt-10 group cursor-pointer bg-gradient-to-br from-[#1B1712] to-[#13110E] border border-[#D4AF6A]/45 hover:border-[#D4AF6A] transition-colors duration-200 p-7 sm:p-10 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10 focus-visible:outline-2 focus-visible:outline-[#D4AF6A]"
+          >
+            <div className="pr-3 shrink-0">
+              <HardcoverArtwork
+                book={leadAutobiography}
+                customCover={customCovers[leadAutobiography.id] || leadAutobiography.coverSrc}
+                size="spotlight"
+              />
+            </div>
+
+            <div className="flex-1 text-center md:text-left">
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#D4AF6A]">
+                {leadAutobiography.featuredBadge}
+              </p>
+
+              <div className="mt-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF6EE] group-hover:text-[#D4AF6A] transition-colors">
+                  {leadAutobiography.titleEn}
+                </h3>
+                <p dir="rtl" className="font-nastaleeq text-3xl text-[#D4AF6A] sm:text-right">
+                  {leadAutobiography.titleUr}
+                </p>
+              </div>
+
+              <p className="mt-2.5 text-xs text-[#BFB6A7]">
+                {leadAutobiography.publisherNote} · {leadAutobiography.publicationOrigin}
+                {leadAutobiography.isbn ? ` · ISBN ${leadAutobiography.isbn}` : ''}
+              </p>
+
+              <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#DFD7CA] max-w-3xl">
+                {scriptMode === 'ur' ? (
+                  <span dir="rtl" className="block font-nastaleeq-tight text-lg text-right">
+                    {leadAutobiography.synopsisUr}
+                  </span>
+                ) : (
+                  leadAutobiography.synopsisEn
+                )}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#D4AF6A] group-hover:text-[#FAF6EE] transition-colors">
+                  <span>Open Autobiography Monograph</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+                {leadAutobiography.apnaorgUrl && (
+                  <a
+                    href={leadAutobiography.apnaorgUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CFC7BA] hover:text-[#D4AF6A] underline underline-offset-4 transition-colors"
+                  >
+                    <span>Read on APNAORG</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Dual Spotlight: 2026 India Poetry Edition & 2024 National Award Winner */}
+        <div className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-7">
           {flagshipBooks.map((book) => (
             <div
               key={book.id}
